@@ -239,12 +239,28 @@
         <div class="block-head"><h2>Recent Drops.</h2></div>
         <div class="scroller">${rest.slice(0, 6).map(miniCard).join("")}</div>
       </section>
-      <section class="block">
+      <section class="block browse">
         <div class="block-head"><h2>Browse.</h2></div>
-        <ul class="rows">
+        ${browseRows()}
+      </section>
+      <p class="label foot">Questions · matt@andyfrisella.com</p>`;
+  }
+
+  function browseRows() {
+    return `<ul class="rows">
           ${Object.entries(TYPES).filter(([k]) => !HIDDEN.has(k)).map(([k, v]) => `
             <li><button class="press" data-tab="${v.tab}">${esc(v.heading.replace(".", ""))}<span class="label">${String(ofType(k).length).padStart(2, "0")}</span>${ICON.chev}</button></li>`).join("")}
-        </ul>
+        </ul>`;
+  }
+
+  // Desktop right column, like the app's Record and Goals cards. The live call card
+  // moves here on wide screens and back into Home on phones.
+  function railHTML() {
+    return `
+      <div class="rail-call"></div>
+      <section class="rail-card">
+        <p class="label">Library</p>
+        ${browseRows()}
       </section>
       <p class="label foot">Questions · matt@andyfrisella.com</p>`;
   }
@@ -456,6 +472,17 @@
     const o = e.target.closest("[data-open]");
     if (o && byId[o.dataset.open]) openSheet(sheetHTML(byId[o.dataset.open]), byId[o.dataset.open].type !== "guide", o.dataset.open);
   });
+
+  const rail = document.getElementById("rail");
+  rail.innerHTML = railHTML();
+  const railSlot = rail.querySelector(".rail-call");
+  const callHome = document.createElement("span"); // marks where the call card sits on phones
+  callHome.hidden = true;
+  document.getElementById("call").before(callHome);
+  const wide = matchMedia("(min-width: 1024px)");
+  const placeCall = () => (wide.matches ? railSlot.append(document.getElementById("call")) : callHome.after(document.getElementById("call")));
+  placeCall();
+  wide.addEventListener("change", placeCall);
 
   track("visit");
   markTab(0);

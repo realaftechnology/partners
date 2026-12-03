@@ -675,52 +675,78 @@ mark.b-slot { color: var(--ember); background: rgba(237, 107, 32, 0.14); }
 /* Toast and focus in app orange */
 #ct-toast { background: rgba(22, 22, 22, 0.97); border-color: var(--line); }
 
-/* ---------- Desktop: left sidebar, wider content, grids ---------- */
+/* Desktop-only right column; hidden on phones */
+.rail { display: none; }
+
+/* ---------- Desktop: laid out like the OS desktop app ----------
+   Header across the top, nav on the left, one bordered centre column with a
+   night-sky top, and a right column holding the live call card and library. */
 @media (min-width: 1024px) {
-  .topbar {
-    position: fixed; top: 0; left: 0; width: var(--nav-w); height: 76px; z-index: 12;
-    justify-content: flex-start; gap: 12px; padding: 0 20px;
-    background: var(--obsidian); border-right: 1px solid var(--line);
+  :root {
+    --wrap: min(1210px, calc(100vw - 48px));
+    --gx: calc((100vw - var(--wrap)) / 2);
+    --nav-w: 224px;
+    --rail-w: clamp(300px, 26vw, 350px);
+    --top: 85px;
   }
-  .topbar .tb-logo { position: static; padding: 0; }
-  .tb-title { font-size: 15px; color: var(--sub); }
-  .tabbar {
-    top: 76px; bottom: 0; left: 0; right: auto; width: var(--nav-w); height: auto;
-    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
-    padding: 12px; border-radius: 0; border-right: 1px solid var(--line);
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 72px; padding: 0; z-index: 12;
     background: var(--obsidian); backdrop-filter: none; -webkit-backdrop-filter: none;
   }
-  .tabbar button {
-    flex: none; height: 48px; flex-direction: row; justify-content: flex-start; gap: 14px;
-    padding: 0 16px; border-radius: 10px; font-size: 15px; letter-spacing: 0.1px; color: var(--sub);
-    -webkit-text-stroke: 0.3px currentColor;
+  body[data-view="home"] .topbar { background: var(--obsidian); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .topbar .tb-logo { position: absolute; left: calc(var(--gx) + 8px); top: 50%; bottom: auto; transform: translateY(-50%); padding: 8px; }
+  .tb-title { font-size: 17px; }
+
+  /* Left nav */
+  .tabbar {
+    top: var(--top); bottom: auto; left: var(--gx); right: auto; width: var(--nav-w); height: auto;
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0;
+    border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
   }
-  .tabbar button:hover { background: #1a1b1d; }
-  .tabbar button[aria-current="page"] { background: #323539; color: var(--ember); }
+  .tabbar button {
+    flex: none; height: 48px; flex-direction: row; justify-content: flex-start; gap: 12px;
+    padding: 0 14px; border-radius: 12px; color: var(--snow);
+    font-size: 15px; letter-spacing: 0.2px; -webkit-text-stroke: 0.3px currentColor;
+  }
+  .tabbar button:hover { background: #18191b; }
+  .tabbar button[aria-current="page"] { background: #1f2022; color: var(--snow); }
+  .tabbar button[aria-current="page"] .ic { background: var(--ember); }
   .tabbar button .ic { width: 22px; height: 22px; }
 
-  .pager { margin-left: var(--nav-w); }
-  .panel { padding: 40px 0 80px; }
-  .panel-in { max-width: 1080px; padding: 0 48px; }
-  .panel[data-panel="home"] { background-size: 100% 620px; }
+  /* Centre column */
+  .pager {
+    position: fixed; top: var(--top); bottom: 0; height: auto;
+    left: calc(var(--gx) + var(--nav-w) + 8px);
+    width: calc(var(--wrap) - var(--nav-w) - var(--rail-w) - 32px);
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0;
+    background: var(--obsidian);
+  }
+  .panel { padding: 8px 0 64px; }
+  .panel-in { max-width: none; padding: 0 20px; }
+  .panel[data-panel="home"] { background: var(--obsidian) linear-gradient(#23354e 0, #1f2d43 140px, #19222f 280px, #121820 380px, #0c0e0d 470px) no-repeat; background-size: 100% 480px; }
+  .head { padding: 18px 0 20px; }
+  .head h1 { font-size: 30px; line-height: 36px; }
+  .panel[data-panel="home"] .browse, .panel[data-panel="home"] .panel-in > .foot { display: none; }
 
-  /* Home: call and latest drop side by side */
-  .panel[data-panel="home"] .panel-in { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
-  .panel[data-panel="home"] .panel-in > * { grid-column: 1 / -1; }
-  .panel[data-panel="home"] .panel-in > .call { grid-column: 1; margin-top: 34px; }
-  .panel[data-panel="home"] .panel-in > .call + .block { grid-column: 2; }
-  .head h1 { font-size: 40px; line-height: 46px; -webkit-text-stroke: 1.4px currentColor; }
-
-  /* Rows of cards become grids instead of sideways scrollers */
-  .scroller { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; overflow: visible; margin: 0; padding: 0; }
+  .scroller { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
   .mini-card { width: auto; }
-  .feed { grid-template-columns: repeat(2, 1fr); gap: 28px; }
-  .panel[data-panel="guides"] .panel-in ul { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
-  .guide + .guide { border-top: 0; }
-  .guide { border-bottom: 1px solid #212222; }
+  .feed { grid-template-columns: 1fr; gap: 28px; }
 
-  /* Tools read best in a focused column */
-  .panel[data-panel="build"] .panel-in, .panel[data-panel="contacts"] .panel-in { max-width: 820px; }
+  /* Right column */
+  .rail {
+    display: flex; flex-direction: column; gap: 24px;
+    position: fixed; top: var(--top); bottom: 0; right: var(--gx); width: var(--rail-w);
+    overflow-y: auto; padding-bottom: 40px; scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail .call { margin: 0; padding: 18px 16px; border-radius: 12px; }
+  .rail .call-title { font-size: 24px; line-height: 30px; }
+  .rail .tile { font-size: 22px; }
+  .rail-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 4px; }
+  .rail-card .rows { margin-top: 4px; }
+  .rail .foot { margin: 0; padding-top: 0; text-align: center; }
+  .rail-card .rows button { min-height: 52px; font-size: 16px; }
 
   .sheet { max-width: 640px; }
   .sheet.center { max-width: 880px; }
