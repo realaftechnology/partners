@@ -537,3 +537,191 @@ mark.b-fill { background: none; color: var(--snow); border-bottom: 2px solid var
 @media (prefers-reduced-motion: reduce) {
   #ct-toast circle, #ct-toast path { stroke-dashoffset: 0; }
 }
+
+/* =====================================================================
+   THE OPERATOR STANDARD APP LOOK (December 2026)
+   Matches the OS app mock-up (operator-standard-v2): Roboto set with a light
+   stroke for weight, #0c0e0d ground, #161616 cards, #ed6b20 orange, a floating
+   pill tab bar, and the app's own icons. Desktop gets a left sidebar.
+   This block deliberately overrides the earlier styles above it.
+   ===================================================================== */
+@font-face { font-family: "Roboto"; src: url("assets/fonts/Roboto.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --obsidian: #0c0e0d;
+  --card: #161616;
+  --card-hi: #1e1f22;
+  --line: #242525;
+  --snow: #f7f8f8;
+  --fog: #7d8286;
+  --sub: #c3c6cb;
+  --field: #323337;
+  --ember: #ed6b20;
+  --ember-flame: linear-gradient(#fb8a41, #d9571a);
+  --ember-line: #242525;
+  --sans: "Roboto", system-ui, -apple-system, sans-serif;
+  --mono: "Roboto", system-ui, -apple-system, sans-serif;
+  --radius: 14px;
+  --nav-w: 248px;
+}
+
+html { background: var(--obsidian); }
+body {
+  background: var(--obsidian); color: var(--snow);
+  font: 400 15px/1.6 var(--sans); letter-spacing: 0.28px;
+  -webkit-text-stroke: 0.18px currentColor;
+}
+button, input, textarea, select { -webkit-text-stroke: inherit; }
+
+/* Type: one Roboto weight, thickened with a stroke, like the app */
+h1, h2, h3 { font-weight: 400; }
+.head h1, .ct-dname, .b-q { font-size: 30px; line-height: 36px; letter-spacing: -0.5px; -webkit-text-stroke: 1.15px currentColor; }
+h2, .block-head h2, .latest h2, .call-title, .sheet-text h2 { letter-spacing: -0.4px; -webkit-text-stroke: 1.05px currentColor; }
+.block-head h2 { font-size: 24px; line-height: 32px; }
+.block-head h2::before { display: none; }
+h3, .mini-card h3, .guide-text h3, .ct-name, .b-hook-t { -webkit-text-stroke: 0.4px currentColor; letter-spacing: -0.2px; }
+.label {
+  font: 400 11px/18px var(--sans); letter-spacing: 0.65px; text-transform: uppercase;
+  color: var(--fog); -webkit-text-stroke: 0.18px currentColor;
+}
+
+/* App icons (masked SVGs, coloured by currentColor) */
+.ic { display: inline-block; width: 24px; height: 24px; flex: none; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+/* Header: bison left, title centred, like the app */
+.topbar { display: flex; align-items: center; justify-content: center; height: calc(64px + env(safe-area-inset-top)); background: var(--obsidian); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.topbar .tb-logo { position: absolute; left: 12px; bottom: 8px; padding: 8px; color: var(--snow); }
+.tb-title { font-size: 17px; letter-spacing: -0.3px; -webkit-text-stroke: 0.6px currentColor; }
+
+/* Home sits on the app's sunrise */
+.panel[data-panel="home"] { background: var(--obsidian) linear-gradient(#2d3854 0, #393a58 90px, #3e3b58 120px, #4a3b58 200px, #553d57 280px, #654353 360px, #724a4b 440px, #825047 525px, #79493f 560px, #5f3a32 600px, #432a26 640px, #291e1c 680px, #1e1916 700px, #0c0e0d 740px) no-repeat; background-size: 100% 760px; }
+body[data-view="home"] .topbar { background: rgba(45, 56, 84, 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+@media (min-width: 1024px) { body[data-view="home"] .topbar { background: var(--obsidian); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* Cards */
+.call, .ct-card, .ct-form, .b-chosen, .b-card, .ct-confirm {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.call { padding: 18px 16px 20px; margin-top: 8px; }
+.call-kicker { color: var(--ember); }
+.call-title { font-size: 26px; line-height: 32px; }
+.call-time { font: 400 17px/1.3 var(--sans); letter-spacing: 0.2px; color: var(--sub); }
+.tile { background: var(--obsidian); border-radius: 8px; font: 400 28px/1 var(--sans); -webkit-text-stroke: 1px currentColor; font-variant-numeric: tabular-nums; }
+.tile::after { background: var(--card); }
+.unit .label { color: var(--fog); }
+.call-where { color: var(--fog); }
+
+/* Buttons: the app's outlined button and orange gradient button */
+.btn { min-height: 44px; border-radius: 8px; background: transparent; border: 1px solid #353636; color: var(--snow); font: 400 15px/1 var(--sans); letter-spacing: 0.1px; -webkit-text-stroke: 0.3px currentColor; }
+.btn-ember { min-height: 52px; background: var(--ember-flame); border: 0; color: #fff; box-shadow: 0 6px 18px rgba(237, 107, 32, 0.25); -webkit-text-stroke: 0.5px currentColor; }
+.btn[aria-disabled="true"] { color: var(--fog); }
+.remind { min-height: 52px; border-radius: 8px; background: transparent; }
+.icon-btn { background: #2c2d2f; border: 0; }
+.sheet-actions .btn:not(.btn-ember), .b-card > .btn:not(.btn-ember), .ct-foot .ct-auth .btn { background: transparent; }
+
+/* Media: thumbnails like the app's episode cards */
+.thumb { border-radius: 12px; background: var(--card); }
+.thumb-title { -webkit-text-stroke: 1px currentColor; letter-spacing: -0.5px; }
+.thumb.mini { border-radius: 10px; }
+.thumb .badge { background: rgba(12, 14, 13, 0.85); font: 400 11.5px/1 var(--sans); letter-spacing: 0.4px; }
+.thumb-date { color: var(--ember); }
+.guide-cover { border-radius: 8px; }
+.rows li + li, .guide + .guide, .b-posts li + li { border-top-color: #212222; }
+.rows .label { font-size: 13px; }
+
+/* Fields: the app's filled inputs */
+.ct-form input, .ct-form textarea, .ct-search input, .ct-addnote textarea,
+.b-step textarea, .b-blank input, .b-search input, .b-stage > textarea, .b-select select {
+  background-color: var(--field); border: 1px solid transparent; border-radius: 8px; color: var(--snow);
+  font: 400 16px/1.45 var(--sans); letter-spacing: 0.2px;
+}
+.ct-form input:focus, .ct-form textarea:focus, .ct-search input:focus, .ct-addnote textarea:focus,
+.b-stage > textarea:focus, .b-blank input:focus, .b-search input:focus, .b-select select:focus { border-color: var(--ember); }
+.b-blank input { background-color: var(--field); }
+
+/* Tags and badges like the app's .tag */
+.ct-badge { border-radius: 4px; font: 400 12px/20px var(--sans); letter-spacing: 0.3px; text-transform: none; padding: 0 8px; }
+.ct-soon { background: #2f3336; color: var(--sub); }
+.ct-due { background: var(--ember); color: #fff; }
+.ct-joined { border: 0; background: #2f3336; color: var(--snow); }
+.b-chip { border-radius: 4px; border-color: #3a3b3c; }
+.b-chip[aria-pressed="true"] { background: #f6f8f7; color: #161616; border-color: #f6f8f7; }
+mark.b-slot { color: var(--ember); background: rgba(237, 107, 32, 0.14); }
+.b-bars i { background: #2b2d2c; }
+.b-bars i.on { background: linear-gradient(#f57a2a, #e0611c); }
+
+/* Bottom sheet like the app's */
+.sheet { background: #121313; border-top: 1px solid #222; }
+.sheet::backdrop { background: rgba(0, 0, 0, 0.72); }
+.grab { width: 33px; height: 4px; background: #55585c; }
+
+/* Floating pill tab bar, like the app's */
+.tabbar {
+  left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom));
+  height: 62px; padding: 4px; border: 0; border-radius: 31px;
+  background: linear-gradient(rgba(37, 38, 40, 0.85), rgba(20, 20, 22, 0.9));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  align-items: center;
+}
+.tabbar button {
+  height: 54px; border-radius: 27px; gap: 3px; color: #c9ccd2;
+  font: 400 10px/1.2 var(--sans); letter-spacing: 0.2px; -webkit-text-stroke: 0.2px currentColor;
+}
+.tabbar button .ic { width: 22px; height: 22px; }
+.tabbar button[aria-current="page"] { background: #323539; color: var(--ember); }
+.tabbar button[aria-current="page"]::before { display: none; }
+.panel { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+
+/* Toast and focus in app orange */
+#ct-toast { background: rgba(22, 22, 22, 0.97); border-color: var(--line); }
+
+/* ---------- Desktop: left sidebar, wider content, grids ---------- */
+@media (min-width: 1024px) {
+  .topbar {
+    position: fixed; top: 0; left: 0; width: var(--nav-w); height: 76px; z-index: 12;
+    justify-content: flex-start; gap: 12px; padding: 0 20px;
+    background: var(--obsidian); border-right: 1px solid var(--line);
+  }
+  .topbar .tb-logo { position: static; padding: 0; }
+  .tb-title { font-size: 15px; color: var(--sub); }
+  .tabbar {
+    top: 76px; bottom: 0; left: 0; right: auto; width: var(--nav-w); height: auto;
+    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+    padding: 12px; border-radius: 0; border-right: 1px solid var(--line);
+    background: var(--obsidian); backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .tabbar button {
+    flex: none; height: 48px; flex-direction: row; justify-content: flex-start; gap: 14px;
+    padding: 0 16px; border-radius: 10px; font-size: 15px; letter-spacing: 0.1px; color: var(--sub);
+    -webkit-text-stroke: 0.3px currentColor;
+  }
+  .tabbar button:hover { background: #1a1b1d; }
+  .tabbar button[aria-current="page"] { background: #323539; color: var(--ember); }
+  .tabbar button .ic { width: 22px; height: 22px; }
+
+  .pager { margin-left: var(--nav-w); }
+  .panel { padding: 40px 0 80px; }
+  .panel-in { max-width: 1080px; padding: 0 48px; }
+  .panel[data-panel="home"] { background-size: 100% 620px; }
+
+  /* Home: call and latest drop side by side */
+  .panel[data-panel="home"] .panel-in { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .panel[data-panel="home"] .panel-in > * { grid-column: 1 / -1; }
+  .panel[data-panel="home"] .panel-in > .call { grid-column: 1; margin-top: 34px; }
+  .panel[data-panel="home"] .panel-in > .call + .block { grid-column: 2; }
+  .head h1 { font-size: 40px; line-height: 46px; -webkit-text-stroke: 1.4px currentColor; }
+
+  /* Rows of cards become grids instead of sideways scrollers */
+  .scroller { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; overflow: visible; margin: 0; padding: 0; }
+  .mini-card { width: auto; }
+  .feed { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .panel[data-panel="guides"] .panel-in ul { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
+  .guide + .guide { border-top: 0; }
+  .guide { border-bottom: 1px solid #212222; }
+
+  /* Tools read best in a focused column */
+  .panel[data-panel="build"] .panel-in, .panel[data-panel="contacts"] .panel-in { max-width: 820px; }
+
+  .sheet { max-width: 640px; }
+  .sheet.center { max-width: 880px; }
+}

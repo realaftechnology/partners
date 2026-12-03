@@ -15,40 +15,38 @@
   <meta property="og:description" content="Guides, tutorials and call replays for OS Partners. Live training every Monday, 6 PM ET / 5 PM CT.">
   <meta property="og:url" content="https://os-partners.pages.dev/">
   <link rel="icon" href="assets/bison-white.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/GeistMono.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/fonts/Roboto.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <button data-tab="home" aria-label="The Operator Standard Partner Resources, home">
-      <img src="assets/bison-white.svg" alt="" width="61" height="43">
+    <button class="tb-logo" data-tab="home" aria-label="The Operator Standard Partner Resources, home">
+      <i class="ic" style="--m:url(assets/app/bison-mono.svg);width:45px;height:32px"></i>
     </button>
+    <span class="tb-title">Partner Resources</span>
   </header>
 
   <main class="pager" id="pager"></main>
 
   <nav class="tabbar" aria-label="Sections">
     <button data-tab="home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>
+      <i class="ic" style="--m:url(assets/app/home.svg)"></i>
       <span>Home</span>
     </button>
     <button data-tab="build" class="tab-build">
-      <!-- Hammer icon from Lucide (ISC license) -->
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>
+      <i class="ic" style="--m:url(assets/app/tool.svg)"></i>
       <span>Build</span>
     </button>
     <button data-tab="contacts">
-      <!-- Users icon from Lucide (ISC license) -->
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <i class="ic" style="--m:url(assets/app/users-group-alt.svg)"></i>
       <span>Contacts</span>
     </button>
     <button data-tab="tutorials">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>
+      <i class="ic" style="--m:url(assets/app/play-circle.svg)"></i>
       <span>Tutorials</span>
     </button>
     <button data-tab="guides">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h6"/></svg>
+      <i class="ic" style="--m:url(assets/app/book-open-text.svg)"></i>
       <span>Guides</span>
     </button>
   </nav>

@@ -93,7 +93,8 @@
       flap(e.target);
     }
   }, { threshold: 0.2 });
-  const armFlaps = (root) => root.querySelectorAll(".label, .flap").forEach((el) => !el.children.length && flapOnSight.observe(el));
+  // Only things marked .flap scramble now; labels are set in Roboto like the app, so they stay still.
+  const armFlaps = (root) => root.querySelectorAll(".flap").forEach((el) => !el.children.length && flapOnSight.observe(el));
 
   /* ---------- Pieces ---------- */
   function thumb(r, mini) {
@@ -425,6 +426,7 @@
 
   function markTab(i) {
     current = i;
+    document.body.dataset.view = NAMES[i]; // lets the header go see-through over Home's sunrise
     tabButtons.forEach((b) => (b.dataset.tab === NAMES[i] ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   }
 
